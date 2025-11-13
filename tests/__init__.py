@@ -1,0 +1,2 @@
+"""Tests for solcast-proxy."""
+

@@ -1,0 +1,683 @@
+{
+  "forecasts": [
+    {
+      "pv_estimate": 4.7845,
+      "pv_estimate10": 4.1734,
+      "pv_estimate90": 4.7845,
+      "period_end": "2025-11-05T10:30:00.0000000Z",
+      "period": "PT30M"
+    },
+    {
+      "pv_estimate": 4.6775,
+      "pv_estimate10": 4.2607,
+      "pv_estimate90": 4.9113750000000005,
+      "period_end": "2025-11-05T11:00:00.0000000Z",
+      "period": "PT30M"
+    },
+    {
+      "pv_estimate": 4.1555,
+      "pv_estimate10": 3.1472,
+      "pv_estimate90": 4.3827,
+      "period_end": "2025-11-05T11:30:00.0000000Z",
+      "period": "PT30M"
+    },
+    {
+      "pv_estimate": 3.3398,
+      "pv_estimate10": 1.9449,
+      "pv_estimate90": 3.9895,
+      "period_end": "2025-11-05T12:00:00.0000000Z",
+      "period": "PT30M"
+    },
+    {
+      "pv_estimate": 2.9501,
+      "pv_estimate10": 1.5108,
+      "pv_estimate90": 3.5306,
+      "period_end": "2025-11-05T12:30:00.0000000Z",
+      "period": "PT30M"
+    },
+    {
+      "pv_estimate": 2.6575,
+      "pv_estimate10": 1.1909,
+      "pv_estimate90": 2.9376,
+      "period_end": "2025-11-05T13:00:00.0000000Z",
+      "period": "PT30M"
+    },
+    {
+      "pv_estimate": 2.1639,
+      "pv_estimate10": 0.8361,
+      "pv_estimate90": 2.2984,
+      "period_end": "2025-11-05T13:30:00.0000000Z",
+      "period": "PT30M"
+    },
+    {
+      "pv_estimate": 1.5112,
+      "pv_estimate10": 0.399,
+      "pv_estimate90": 1.589,
+      "period_end": "2025-11-05T14:00:00.0000000Z",
+      "period": "PT30M"
+    },
+    {
+      "pv_estimate": 0.8357,
+      "pv_estimate10": 0.1706,
+      "pv_estimate90": 0.8639,
+      "period_end": "2025-11-05T14:30:00.0000000Z",
+      "period": "PT30M"
+    },
+    {
+      "pv_estimate": 0.1818,
+      "pv_estimate10": 0.0642,
+      "pv_estimate90": 0.1902,
+      "period_end": "2025-11-05T15:00:00.0000000Z",
+      "period": "PT30M"
+    },
+    {
+      "pv_estimate": 0.008,
+      "pv_estimate10": 0.004,
+      "pv_estimate90": 0.008,
+      "period_end": "2025-11-05T15:30:00.0000000Z",
+      "period": "PT30M"
+    },
+    {
+      "pv_estimate": 0,
+      "pv_estimate10": 0,
+      "pv_estimate90": 0,
+      "period_end": "2025-11-05T16:00:00.0000000Z",
+      "period": "PT30M"
+    },
+    {
+      "pv_estimate": 0,
+      "pv_estimate10": 0,
+      "pv_estimate90": 0,
+      "period_end": "2025-11-05T16:30:00.0000000Z",
+      "period": "PT30M"
+    },
+    {
+      "pv_estimate": 0,
+      "pv_estimate10": 0,
+      "pv_estimate90": 0,
+      "period_end": "2025-11-05T17:00:00.0000000Z",
+      "period": "PT30M"
+    },
+    {
+      "pv_estimate": 0,
+      "pv_estimate10": 0,
+      "pv_estimate90": 0,
+      "period_end": "2025-11-05T17:30:00.0000000Z",
+      "period": "PT30M"
+    },
+    {
+      "pv_estimate": 0,
+      "pv_estimate10": 0,
+      "pv_estimate90": 0,
+      "period_end": "2025-11-05T18:00:00.0000000Z",
+      "period": "PT30M"
+    },
+    {
+      "pv_estimate": 0,
+      "pv_estimate10": 0,
+      "pv_estimate90": 0,
+      "period_end": "2025-11-05T18:30:00.0000000Z",
+      "period": "PT30M"
+    },
+    {
+      "pv_estimate": 0,
+      "pv_estimate10": 0,
+      "pv_estimate90": 0,
+      "period_end": "2025-11-05T19:00:00.0000000Z",
+      "period": "PT30M"
+    },
+    {
+      "pv_estimate": 0,
+      "pv_estimate10": 0,
+      "pv_estimate90": 0,
+      "period_end": "2025-11-05T19:30:00.0000000Z",
+      "period": "PT30M"
+    },
+    {
+      "pv_estimate": 0,
+      "pv_estimate10": 0,
+      "pv_estimate90": 0,
+      "period_end": "2025-11-05T20:00:00.0000000Z",
+      "period": "PT30M"
+    },
+    {
+      "pv_estimate": 0,
+      "pv_estimate10": 0,
+      "pv_estimate90": 0,
+      "period_end": "2025-11-05T20:30:00.0000000Z",
+      "period": "PT30M"
+    },
+    {
+      "pv_estimate": 0,
+      "pv_estimate10": 0,
+      "pv_estimate90": 0,
+      "period_end": "2025-11-05T21:00:00.0000000Z",
+      "period": "PT30M"
+    },
+    {
+      "pv_estimate": 0,
+      "pv_estimate10": 0,
+      "pv_estimate90": 0,
+      "period_end": "2025-11-05T21:30:00.0000000Z",
+      "period": "PT30M"
+    },
+    {
+      "pv_estimate": 0,
+      "pv_estimate10": 0,
+      "pv_estimate90": 0,
+      "period_end": "2025-11-05T22:00:00.0000000Z",
+      "period": "PT30M"
+    },
+    {
+      "pv_estimate": 0,
+      "pv_estimate10": 0,
+      "pv_estimate90": 0,
+      "period_end": "2025-11-05T22:30:00.0000000Z",
+      "period": "PT30M"
+    },
+    {
+      "pv_estimate": 0,
+      "pv_estimate10": 0,
+      "pv_estimate90": 0,
+      "period_end": "2025-11-05T23:00:00.0000000Z",
+      "period": "PT30M"
+    },
+    {
+      "pv_estimate": 0,
+      "pv_estimate10": 0,
+      "pv_estimate90": 0,
+      "period_end": "2025-11-05T23:30:00.0000000Z",
+      "period": "PT30M"
+    },
+    {
+      "pv_estimate": 0,
+      "pv_estimate10": 0,
+      "pv_estimate90": 0,
+      "period_end": "2025-11-06T00:00:00.0000000Z",
+      "period": "PT30M"
+    },
+    {
+      "pv_estimate": 0,
+      "pv_estimate10": 0,
+      "pv_estimate90": 0,
+      "period_end": "2025-11-06T00:30:00.0000000Z",
+      "period": "PT30M"
+    },
+    {
+      "pv_estimate": 0,
+      "pv_estimate10": 0,
+      "pv_estimate90": 0,
+      "period_end": "2025-11-06T01:00:00.0000000Z",
+      "period": "PT30M"
+    },
+    {
+      "pv_estimate": 0,
+      "pv_estimate10": 0,
+      "pv_estimate90": 0,
+      "period_end": "2025-11-06T01:30:00.0000000Z",
+      "period": "PT30M"
+    },
+    {
+      "pv_estimate": 0,
+      "pv_estimate10": 0,
+      "pv_estimate90": 0,
+      "period_end": "2025-11-06T02:00:00.0000000Z",
+      "period": "PT30M"
+    },
+    {
+      "pv_estimate": 0,
+      "pv_estimate10": 0,
+      "pv_estimate90": 0,
+      "period_end": "2025-11-06T02:30:00.0000000Z",
+      "period": "PT30M"
+    },
+    {
+      "pv_estimate": 0,
+      "pv_estimate10": 0,
+      "pv_estimate90": 0,
+      "period_end": "2025-11-06T03:00:00.0000000Z",
+      "period": "PT30M"
+    },
+    {
+      "pv_estimate": 0,
+      "pv_estimate10": 0,
+      "pv_estimate90": 0,
+      "period_end": "2025-11-06T03:30:00.0000000Z",
+      "period": "PT30M"
+    },
+    {
+      "pv_estimate": 0,
+      "pv_estimate10": 0,
+      "pv_estimate90": 0,
+      "period_end": "2025-11-06T04:00:00.0000000Z",
+      "period": "PT30M"
+    },
+    {
+      "pv_estimate": 0,
+      "pv_estimate10": 0,
+      "pv_estimate90": 0,
+      "period_end": "2025-11-06T04:30:00.0000000Z",
+      "period": "PT30M"
+    },
+    {
+      "pv_estimate": 0,
+      "pv_estimate10": 0,
+      "pv_estimate90": 0,
+      "period_end": "2025-11-06T05:00:00.0000000Z",
+      "period": "PT30M"
+    },
+    {
+      "pv_estimate": 0,
+      "pv_estimate10": 0,
+      "pv_estimate90": 0,
+      "period_end": "2025-11-06T05:30:00.0000000Z",
+      "period": "PT30M"
+    },
+    {
+      "pv_estimate": 0,
+      "pv_estimate10": 0,
+      "pv_estimate90": 0,
+      "period_end": "2025-11-06T06:00:00.0000000Z",
+      "period": "PT30M"
+    },
+    {
+      "pv_estimate": 0.395,
+      "pv_estimate10": 0.0336,
+      "pv_estimate90": 0.395,
+      "period_end": "2025-11-06T06:30:00.0000000Z",
+      "period": "PT30M"
+    },
+    {
+      "pv_estimate": 1.9279,
+      "pv_estimate10": 0.1303,
+      "pv_estimate90": 1.9279,
+      "period_end": "2025-11-06T07:00:00.0000000Z",
+      "period": "PT30M"
+    },
+    {
+      "pv_estimate": 3.0656,
+      "pv_estimate10": 0.2727,
+      "pv_estimate90": 3.0656,
+      "period_end": "2025-11-06T07:30:00.0000000Z",
+      "period": "PT30M"
+    },
+    {
+      "pv_estimate": 3.603,
+      "pv_estimate10": 0.5382,
+      "pv_estimate90": 3.603,
+      "period_end": "2025-11-06T08:00:00.0000000Z",
+      "period": "PT30M"
+    },
+    {
+      "pv_estimate": 4.1391,
+      "pv_estimate10": 1.0308,
+      "pv_estimate90": 4.1391,
+      "period_end": "2025-11-06T08:30:00.0000000Z",
+      "period": "PT30M"
+    },
+    {
+      "pv_estimate": 4.5877,
+      "pv_estimate10": 1.4268,
+      "pv_estimate90": 4.5877,
+      "period_end": "2025-11-06T09:00:00.0000000Z",
+      "period": "PT30M"
+    },
+    {
+      "pv_estimate": 4.7899,
+      "pv_estimate10": 1.7305,
+      "pv_estimate90": 4.7899,
+      "period_end": "2025-11-06T09:30:00.0000000Z",
+      "period": "PT30M"
+    },
+    {
+      "pv_estimate": 4.9244,
+      "pv_estimate10": 1.9661,
+      "pv_estimate90": 4.9244,
+      "period_end": "2025-11-06T10:00:00.0000000Z",
+      "period": "PT30M"
+    },
+    {
+      "pv_estimate": 4.843,
+      "pv_estimate10": 2.043,
+      "pv_estimate90": 4.843,
+      "period_end": "2025-11-06T10:30:00.0000000Z",
+      "period": "PT30M"
+    },
+    {
+      "pv_estimate": 4.7016,
+      "pv_estimate10": 2.0593,
+      "pv_estimate90": 4.7016,
+      "period_end": "2025-11-06T11:00:00.0000000Z",
+      "period": "PT30M"
+    },
+    {
+      "pv_estimate": 4.4819,
+      "pv_estimate10": 1.9745,
+      "pv_estimate90": 4.4819,
+      "period_end": "2025-11-06T11:30:00.0000000Z",
+      "period": "PT30M"
+    },
+    {
+      "pv_estimate": 4.0764,
+      "pv_estimate10": 1.79,
+      "pv_estimate90": 4.0764,
+      "period_end": "2025-11-06T12:00:00.0000000Z",
+      "period": "PT30M"
+    },
+    {
+      "pv_estimate": 3.5507,
+      "pv_estimate10": 1.5261,
+      "pv_estimate90": 3.5507,
+      "period_end": "2025-11-06T12:30:00.0000000Z",
+      "period": "PT30M"
+    },
+    {
+      "pv_estimate": 3.0104,
+      "pv_estimate10": 1.2107,
+      "pv_estimate90": 3.0104,
+      "period_end": "2025-11-06T13:00:00.0000000Z",
+      "period": "PT30M"
+    },
+    {
+      "pv_estimate": 2.2787,
+      "pv_estimate10": 0.811,
+      "pv_estimate90": 2.2787,
+      "period_end": "2025-11-06T13:30:00.0000000Z",
+      "period": "PT30M"
+    },
+    {
+      "pv_estimate": 1.6716,
+      "pv_estimate10": 0.4196,
+      "pv_estimate90": 1.6716,
+      "period_end": "2025-11-06T14:00:00.0000000Z",
+      "period": "PT30M"
+    },
+    {
+      "pv_estimate": 0.8637,
+      "pv_estimate10": 0.1766,
+      "pv_estimate90": 0.8637,
+      "period_end": "2025-11-06T14:30:00.0000000Z",
+      "period": "PT30M"
+    },
+    {
+      "pv_estimate": 0.1899,
+      "pv_estimate10": 0.0675,
+      "pv_estimate90": 0.1899,
+      "period_end": "2025-11-06T15:00:00.0000000Z",
+      "period": "PT30M"
+    },
+    {
+      "pv_estimate": 0.004,
+      "pv_estimate10": 0.004,
+      "pv_estimate90": 0.004,
+      "period_end": "2025-11-06T15:30:00.0000000Z",
+      "period": "PT30M"
+    },
+    {
+      "pv_estimate": 0,
+      "pv_estimate10": 0,
+      "pv_estimate90": 0,
+      "period_end": "2025-11-06T16:00:00.0000000Z",
+      "period": "PT30M"
+    },
+    {
+      "pv_estimate": 0,
+      "pv_estimate10": 0,
+      "pv_estimate90": 0,
+      "period_end": "2025-11-06T16:30:00.0000000Z",
+      "period": "PT30M"
+    },
+    {
+      "pv_estimate": 0,
+      "pv_estimate10": 0,
+      "pv_estimate90": 0,
+      "period_end": "2025-11-06T17:00:00.0000000Z",
+      "period": "PT30M"
+    },
+    {
+      "pv_estimate": 0,
+      "pv_estimate10": 0,
+      "pv_estimate90": 0,
+      "period_end": "2025-11-06T17:30:00.0000000Z",
+      "period": "PT30M"
+    },
+    {
+      "pv_estimate": 0,
+      "pv_estimate10": 0,
+      "pv_estimate90": 0,
+      "period_end": "2025-11-06T18:00:00.0000000Z",
+      "period": "PT30M"
+    },
+    {
+      "pv_estimate": 0,
+      "pv_estimate10": 0,
+      "pv_estimate90": 0,
+      "period_end": "2025-11-06T18:30:00.0000000Z",
+      "period": "PT30M"
+    },
+    {
+      "pv_estimate": 0,
+      "pv_estimate10": 0,
+      "pv_estimate90": 0,
+      "period_end": "2025-11-06T19:00:00.0000000Z",
+      "period": "PT30M"
+    },
+    {
+      "pv_estimate": 0,
+      "pv_estimate10": 0,
+      "pv_estimate90": 0,
+      "period_end": "2025-11-06T19:30:00.0000000Z",
+      "period": "PT30M"
+    },
+    {
+      "pv_estimate": 0,
+      "pv_estimate10": 0,
+      "pv_estimate90": 0,
+      "period_end": "2025-11-06T20:00:00.0000000Z",
+      "period": "PT30M"
+    },
+    {
+      "pv_estimate": 0,
+      "pv_estimate10": 0,
+      "pv_estimate90": 0,
+      "period_end": "2025-11-06T20:30:00.0000000Z",
+      "period": "PT30M"
+    },
+    {
+      "pv_estimate": 0,
+      "pv_estimate10": 0,
+      "pv_estimate90": 0,
+      "period_end": "2025-11-06T21:00:00.0000000Z",
+      "period": "PT30M"
+    },
+    {
+      "pv_estimate": 0,
+      "pv_estimate10": 0,
+      "pv_estimate90": 0,
+      "period_end": "2025-11-06T21:30:00.0000000Z",
+      "period": "PT30M"
+    },
+    {
+      "pv_estimate": 0,
+      "pv_estimate10": 0,
+      "pv_estimate90": 0,
+      "period_end": "2025-11-06T22:00:00.0000000Z",
+      "period": "PT30M"
+    },
+    {
+      "pv_estimate": 0,
+      "pv_estimate10": 0,
+      "pv_estimate90": 0,
+      "period_end": "2025-11-06T22:30:00.0000000Z",
+      "period": "PT30M"
+    },
+    {
+      "pv_estimate": 0,
+      "pv_estimate10": 0,
+      "pv_estimate90": 0,
+      "period_end": "2025-11-06T23:00:00.0000000Z",
+      "period": "PT30M"
+    },
+    {
+      "pv_estimate": 0,
+      "pv_estimate10": 0,
+      "pv_estimate90": 0,
+      "period_end": "2025-11-06T23:30:00.0000000Z",
+      "period": "PT30M"
+    },
+    {
+      "pv_estimate": 0,
+      "pv_estimate10": 0,
+      "pv_estimate90": 0,
+      "period_end": "2025-11-07T00:00:00.0000000Z",
+      "period": "PT30M"
+    },
+    {
+      "pv_estimate": 0,
+      "pv_estimate10": 0,
+      "pv_estimate90": 0,
+      "period_end": "2025-11-07T00:30:00.0000000Z",
+      "period": "PT30M"
+    },
+    {
+      "pv_estimate": 0,
+      "pv_estimate10": 0,
+      "pv_estimate90": 0,
+      "period_end": "2025-11-07T01:00:00.0000000Z",
+      "period": "PT30M"
+    },
+    {
+      "pv_estimate": 0,
+      "pv_estimate10": 0,
+      "pv_estimate90": 0,
+      "period_end": "2025-11-07T01:30:00.0000000Z",
+      "period": "PT30M"
+    },
+    {
+      "pv_estimate": 0,
+      "pv_estimate10": 0,
+      "pv_estimate90": 0,
+      "period_end": "2025-11-07T02:00:00.0000000Z",
+      "period": "PT30M"
+    },
+    {
+      "pv_estimate": 0,
+      "pv_estimate10": 0,
+      "pv_estimate90": 0,
+      "period_end": "2025-11-07T02:30:00.0000000Z",
+      "period": "PT30M"
+    },
+    {
+      "pv_estimate": 0,
+      "pv_estimate10": 0,
+      "pv_estimate90": 0,
+      "period_end": "2025-11-07T03:00:00.0000000Z",
+      "period": "PT30M"
+    },
+    {
+      "pv_estimate": 0,
+      "pv_estimate10": 0,
+      "pv_estimate90": 0,
+      "period_end": "2025-11-07T03:30:00.0000000Z",
+      "period": "PT30M"
+    },
+    {
+      "pv_estimate": 0,
+      "pv_estimate10": 0,
+      "pv_estimate90": 0,
+      "period_end": "2025-11-07T04:00:00.0000000Z",
+      "period": "PT30M"
+    },
+    {
+      "pv_estimate": 0,
+      "pv_estimate10": 0,
+      "pv_estimate90": 0,
+      "period_end": "2025-11-07T04:30:00.0000000Z",
+      "period": "PT30M"
+    },
+    {
+      "pv_estimate": 0,
+      "pv_estimate10": 0,
+      "pv_estimate90": 0,
+      "period_end": "2025-11-07T05:00:00.0000000Z",
+      "period": "PT30M"
+    },
+    {
+      "pv_estimate": 0,
+      "pv_estimate10": 0,
+      "pv_estimate90": 0,
+      "period_end": "2025-11-07T05:30:00.0000000Z",
+      "period": "PT30M"
+    },
+    {
+      "pv_estimate": 0,
+      "pv_estimate10": 0,
+      "pv_estimate90": 0,
+      "period_end": "2025-11-07T06:00:00.0000000Z",
+      "period": "PT30M"
+    },
+    {
+      "pv_estimate": 0.3844,
+      "pv_estimate10": 0.0468,
+      "pv_estimate90": 0.3844,
+      "period_end": "2025-11-07T06:30:00.0000000Z",
+      "period": "PT30M"
+    },
+    {
+      "pv_estimate": 1.9335,
+      "pv_estimate10": 0.2508,
+      "pv_estimate90": 1.9335,
+      "period_end": "2025-11-07T07:00:00.0000000Z",
+      "period": "PT30M"
+    },
+    {
+      "pv_estimate": 3.0841,
+      "pv_estimate10": 0.9911,
+      "pv_estimate90": 3.0841,
+      "period_end": "2025-11-07T07:30:00.0000000Z",
+      "period": "PT30M"
+    },
+    {
+      "pv_estimate": 3.8353,
+      "pv_estimate10": 1.7198,
+      "pv_estimate90": 3.8353,
+      "period_end": "2025-11-07T08:00:00.0000000Z",
+      "period": "PT30M"
+    },
+    {
+      "pv_estimate": 4.3117,
+      "pv_estimate10": 2.3409,
+      "pv_estimate90": 4.3117,
+      "period_end": "2025-11-07T08:30:00.0000000Z",
+      "period": "PT30M"
+    },
+    {
+      "pv_estimate": 4.5855,
+      "pv_estimate10": 2.7345,
+      "pv_estimate90": 4.5855,
+      "period_end": "2025-11-07T09:00:00.0000000Z",
+      "period": "PT30M"
+    },
+    {
+      "pv_estimate": 4.9252,
+      "pv_estimate10": 3.1216,
+      "pv_estimate90": 4.9252,
+      "period_end": "2025-11-07T09:30:00.0000000Z",
+      "period": "PT30M"
+    },
+    {
+      "pv_estimate": 4.9311,
+      "pv_estimate10": 3.2502,
+      "pv_estimate90": 4.9311,
+      "period_end": "2025-11-07T10:00:00.0000000Z",
+      "period": "PT30M"
+    },
+    {
+      "pv_estimate": 4.9674,
+      "pv_estimate10": 3.3645,
+      "pv_estimate90": 4.9674,
+      "period_end": "2025-11-07T10:30:00.0000000Z",
+      "period": "PT30M"
+    }
+  ]
+}
