@@ -8,8 +8,6 @@ services:
       - "8000:8000"
     volumes:
       - solcast-data:/data
-    env_file:
-      - .env
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/healthz')"]
       interval: 30s

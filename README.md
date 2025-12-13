@@ -1,11 +1,12 @@
 # Solcast Proxy Cache Service
 
-FastAPI service that proxies Solcast forecasts with SQLite-backed caching, automatic background refresh, and historical data storage.
+FastAPI service that proxies Solcast forecasts with SQLite-backed caching and historical data storage. The proxy mirrors the official Solcast API endpoint structure exactly, requiring clients to provide their own API keys.
 
 ## Features
 
 - **Caching**: SQLite-backed cache with configurable TTL
-- **Background refresh**: Automatic periodic updates with jitter
+- **Transparent proxy**: Mirrors official Solcast API endpoint structure
+- **Client API keys**: Clients provide their own API keys (no proxy configuration needed)
 - **Stale serving**: Serves stale cache on upstream failures (up to max stale hours)
 - **History**: Stores all successful fetches for historical analysis
 - **Health checks**: `/healthz` endpoint for monitoring
@@ -19,62 +20,61 @@ FastAPI service that proxies Solcast forecasts with SQLite-backed caching, autom
 uv sync
 ```
 
-2. Create `.env` file:
-```bash
-cp .env.example .env
-# Edit .env and set SOLCAST_API_KEY
-```
-
-3. Run the service:
+2. Run the service:
 ```bash
 uvicorn solcast_proxy.app:app --reload
 ```
 
 ### Docker Compose
 
-1. Create `.env` file:
-```bash
-cp .env.example .env
-# Edit .env and set SOLCAST_API_KEY
-```
-
-2. Start the service:
+1. Start the service:
 ```bash
 docker-compose up -d
 ```
 
-3. Check health:
+2. Check health:
 ```bash
 curl http://localhost:8000/healthz
 ```
 
 ## API Endpoints
 
-### GET `/forecasts`
+### GET `/rooftop_sites/{site_id}/forecasts`
 
-Get Solcast forecasts with caching. Query parameters are passed through to Solcast API.
+Get Solcast forecasts with caching. Mirrors the official Solcast API endpoint structure.
+
+**Path parameters:**
+- `site_id`: Your Solcast site ID
+
+**Query parameters:**
+- `api_key` (required): Your Solcast API key
+- All other query parameters are passed through to Solcast API
 
 **Response headers:**
-- `X-Cache`: `hit`, `miss`, or `stale`
-- `X-Fetched-At`: ISO-8601 timestamp
+- `X-Cache`: `hit`, `miss`, or `stale` (proxy-specific)
+- `X-Fetched-At`: ISO-8601 timestamp (proxy-specific)
 
 **Example:**
 ```bash
-curl http://localhost:8000/forecasts
+curl "http://localhost:8000/rooftop_sites/YOUR_SITE_ID/forecasts?api_key=YOUR_API_KEY"
 ```
 
-### GET `/forecasts/history`
+### GET `/rooftop_sites/{site_id}/forecasts/history`
 
-Get historical forecast data.
+Get historical forecast data (proxy-specific endpoint).
+
+**Path parameters:**
+- `site_id`: Your Solcast site ID
 
 **Query parameters:**
+- `api_key` (required): Your Solcast API key
 - `limit` (default: 100, max: 1000): Maximum number of items
 - `since` (optional): ISO-8601 datetime (inclusive)
 - `until` (optional): ISO-8601 datetime (inclusive)
 
 **Example:**
 ```bash
-curl "http://localhost:8000/forecasts/history?limit=50&since=2024-01-01T00:00:00"
+curl "http://localhost:8000/rooftop_sites/YOUR_SITE_ID/forecasts/history?api_key=YOUR_API_KEY&limit=50&since=2024-01-01T00:00:00"
 ```
 
 ### GET `/healthz`
@@ -92,17 +92,16 @@ Health check endpoint.
 
 ## Configuration
 
-Environment variables (see `.env.example`):
+Environment variables (optional, all have defaults):
 
-- `SOLCAST_API_KEY` (required): Your Solcast API key
-- `SOLCAST_URL` (default: standard Solcast URL)
-- `REFRESH_INTERVAL_HOURS` (default: 4): Background refresh interval
 - `CACHE_TTL_HOURS` (default: 4): Cache TTL for fresh data
 - `MAX_STALE_HOURS` (default: 24): Maximum age to serve stale cache
 - `DB_PATH` (default: `/data/cache.db`): SQLite database path
 - `HTTP_TIMEOUT_S` (default: 15): HTTP request timeout
 - `HTTP_RETRIES` (default: 3): Number of retry attempts
 - `HISTORY_RETENTION_DAYS` (default: 30): Days to keep history
+
+**Note**: No API keys or site IDs need to be configured. Clients provide their own API keys via query parameters.
 
 ## Publishing to GitHub Container Registry
 

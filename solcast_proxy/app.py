@@ -38,29 +38,36 @@ _purge_task: Optional[asyncio.Task] = None
 _last_refresh_time: Optional[datetime] = None
 
 
-def _make_cache_key(query_params: dict) -> str:
-    """Generate cache key from URL and query params."""
+def _make_cache_key(site_id: str, query_params: dict) -> str:
+    """Generate cache key from site_id and query params."""
     sorted_params = sorted(query_params.items())
     param_str = "&".join(f"{k}={v}" for k, v in sorted_params)
-    return f"{settings.solcast_url}?{param_str}"
+    return f"rooftop_sites/{site_id}/forecasts?{param_str}"
 
 
 async def _refresh_cache() -> None:
-    """Refresh cache for the configured Solcast URL."""
+    """Refresh cache for the configured site_id and api_key."""
     global _last_refresh_time
+    if not settings.refresh_site_id or not settings.refresh_api_key:
+        return
+
     try:
-        query_params = {"format": "json"}
-        cache_key = _make_cache_key(query_params)
-        
-        data = await fetch_solcast_data()
+        query_params = {"format": "json", "api_key": settings.refresh_api_key}
+        cache_key = _make_cache_key(settings.refresh_site_id, query_params)
+
+        data = await fetch_solcast_data(settings.refresh_site_id, query_params)
         if data:
             value_str = json.dumps(data)
             await upsert_cache(cache_key, value_str)
             await insert_history(cache_key, value_str)
             _last_refresh_time = datetime.utcnow()
-            logger.info("background_refresh_success")
+            logger.info(
+                "background_refresh_success site_id=%s", settings.refresh_site_id
+            )
         else:
-            logger.error("background_refresh_failed")
+            logger.error(
+                "background_refresh_failed site_id=%s", settings.refresh_site_id
+            )
     except Exception as e:
         logger.error("background_refresh_error error=%s", str(e))
 
@@ -92,11 +99,17 @@ async def startup() -> None:
     global _refresh_task, _purge_task
     await init_db()
     logger.info("app_started")
-    
-    _refresh_task = asyncio.create_task(_refresh_loop())
+
     _purge_task = asyncio.create_task(_purge_loop())
-    
-    await _refresh_cache()
+
+    # Start refresh loop if configured
+    if settings.refresh_site_id and settings.refresh_api_key:
+        _refresh_task = asyncio.create_task(_refresh_loop())
+        await _refresh_cache()
+    else:
+        logger.info(
+            "background_refresh_disabled (refresh_site_id or refresh_api_key not configured)"
+        )
 
 
 @app.on_event("shutdown")
@@ -110,27 +123,34 @@ async def shutdown() -> None:
     logger.info("app_shutdown")
 
 
-@app.get("/forecasts")
-async def get_forecasts(request: Request) -> JSONResponse:
+@app.get("/rooftop_sites/{site_id}/forecasts")
+async def get_forecasts(site_id: str, request: Request) -> JSONResponse:
     """
     Get Solcast forecasts with caching.
-    
-    Query parameters are passed through to Solcast API.
-    Always uses format=json and injects api_key from env.
+
+    Mirrors the official Solcast API endpoint structure.
+    Requires api_key query parameter from client.
+    All query parameters are passed through to Solcast API.
     """
     query_params = dict(request.query_params)
-    query_params["format"] = "json"
-    cache_key = _make_cache_key(query_params)
-    
+
+    # Require api_key from client
+    if "api_key" not in query_params:
+        raise HTTPException(
+            status_code=400, detail="api_key query parameter is required"
+        )
+
+    cache_key = _make_cache_key(site_id, query_params)
+
     cached = await get_cache(cache_key)
     now = datetime.utcnow()
-    
+
     if cached:
         value_str, fetched_at = cached
         age_hours = (now - fetched_at).total_seconds() / 3600
-        
+
         if age_hours <= settings.cache_ttl_hours:
-            logger.info("cache_hit age_hours=%.2f", age_hours)
+            logger.info("cache_hit site_id=%s age_hours=%.2f", site_id, age_hours)
             headers = {
                 "X-Cache": "hit",
                 "X-Fetched-At": fetched_at.isoformat(),
@@ -140,16 +160,18 @@ async def get_forecasts(request: Request) -> JSONResponse:
                 headers=headers,
             )
         else:
-            logger.info("cache_stale age_hours=%.2f", age_hours)
-    
-    data = await fetch_solcast_data(query_params)
-    
+            logger.info("cache_stale site_id=%s age_hours=%.2f", site_id, age_hours)
+
+    data = await fetch_solcast_data(site_id, query_params)
+
     if data:
         value_str = json.dumps(data)
         await upsert_cache(cache_key, value_str)
         await insert_history(cache_key, value_str)
         fetched_at = datetime.utcnow()
-        logger.info("cache_miss fetched_at=%s", fetched_at.isoformat())
+        logger.info(
+            "cache_miss site_id=%s fetched_at=%s", site_id, fetched_at.isoformat()
+        )
         headers = {
             "X-Cache": "miss",
             "X-Fetched-At": fetched_at.isoformat(),
@@ -163,7 +185,9 @@ async def get_forecasts(request: Request) -> JSONResponse:
             value_str, fetched_at = cached
             age_hours = (now - fetched_at).total_seconds() / 3600
             if age_hours <= settings.max_stale_hours:
-                logger.warning("serving_stale age_hours=%.2f", age_hours)
+                logger.warning(
+                    "serving_stale site_id=%s age_hours=%.2f", site_id, age_hours
+                )
                 headers = {
                     "X-Cache": "stale",
                     "X-Fetched-At": fetched_at.isoformat(),
@@ -172,25 +196,43 @@ async def get_forecasts(request: Request) -> JSONResponse:
                     content=json.loads(value_str),
                     headers=headers,
                 )
-        
-        raise HTTPException(status_code=503, detail="Upstream fetch failed and no cache available")
+
+        raise HTTPException(
+            status_code=503, detail="Upstream fetch failed and no cache available"
+        )
 
 
-@app.get("/forecasts/history", response_model=HistoryResponse)
+@app.get("/rooftop_sites/{site_id}/forecasts/history", response_model=HistoryResponse)
 async def get_forecasts_history(
-    limit: int = Query(default=100, ge=1, le=1000, description="Maximum number of items"),
+    site_id: str,
+    request: Request,
+    limit: int = Query(
+        default=100, ge=1, le=1000, description="Maximum number of items"
+    ),
     since: Optional[str] = Query(default=None, description="ISO-8601 datetime"),
     until: Optional[str] = Query(default=None, description="ISO-8601 datetime"),
 ) -> HistoryResponse:
     """Get historical forecast data."""
-    query_params = {"format": "json"}
-    cache_key = _make_cache_key(query_params)
-    
+    query_params = dict(request.query_params)
+
+    # Require api_key from client
+    if "api_key" not in query_params:
+        raise HTTPException(
+            status_code=400, detail="api_key query parameter is required"
+        )
+
+    # Remove history-specific params from cache key
+    history_params = {"limit", "since", "until"}
+    cache_query_params = {
+        k: v for k, v in query_params.items() if k not in history_params
+    }
+    cache_key = _make_cache_key(site_id, cache_query_params)
+
     since_dt = datetime.fromisoformat(since) if since else None
     until_dt = datetime.fromisoformat(until) if until else None
-    
+
     items = await get_history(cache_key, limit=limit, since=since_dt, until=until_dt)
-    
+
     return HistoryResponse(
         items=items,
         next=None,
@@ -202,10 +244,9 @@ async def healthz() -> HealthResponse:
     """Health check endpoint."""
     db_ok = await check_db_health()
     last_refresh = await get_last_refresh()
-    
+
     return HealthResponse(
         status="ok",
         last_refresh=last_refresh.isoformat() if last_refresh else None,
         db="ok" if db_ok else "error",
     )
-
