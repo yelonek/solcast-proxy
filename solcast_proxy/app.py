@@ -129,16 +129,28 @@ async def get_forecasts(site_id: str, request: Request) -> JSONResponse:
     Get Solcast forecasts with caching.
 
     Mirrors the official Solcast API endpoint structure.
-    Requires api_key query parameter from client.
+    Requires Bearer token in Authorization header.
     All query parameters are passed through to Solcast API.
     """
     query_params = dict(request.query_params)
 
-    # Require api_key from client
-    if "api_key" not in query_params:
+    # Extract api_key from Authorization header (Bearer token)
+    auth_header = request.headers.get("Authorization", "")
+    if not auth_header.startswith("Bearer "):
         raise HTTPException(
-            status_code=400, detail="api_key query parameter is required"
+            status_code=401,
+            detail="Authorization header with Bearer token is required",
         )
+
+    api_key = auth_header[7:]  # Remove "Bearer " prefix
+    if not api_key:
+        raise HTTPException(
+            status_code=401,
+            detail="Authorization header with Bearer token is required",
+        )
+
+    # Ensure api_key is in query_params for Solcast API
+    query_params["api_key"] = api_key
 
     cache_key = _make_cache_key(site_id, query_params)
 
@@ -215,11 +227,23 @@ async def get_forecasts_history(
     """Get historical forecast data."""
     query_params = dict(request.query_params)
 
-    # Require api_key from client
-    if "api_key" not in query_params:
+    # Extract api_key from Authorization header (Bearer token)
+    auth_header = request.headers.get("Authorization", "")
+    if not auth_header.startswith("Bearer "):
         raise HTTPException(
-            status_code=400, detail="api_key query parameter is required"
+            status_code=401,
+            detail="Authorization header with Bearer token is required",
         )
+
+    api_key = auth_header[7:]  # Remove "Bearer " prefix
+    if not api_key:
+        raise HTTPException(
+            status_code=401,
+            detail="Authorization header with Bearer token is required",
+        )
+
+    # Ensure api_key is in query_params for cache key generation
+    query_params["api_key"] = api_key
 
     # Remove history-specific params from cache key
     history_params = {"limit", "since", "until"}
